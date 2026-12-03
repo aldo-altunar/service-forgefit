@@ -20,7 +20,7 @@ func NewMySQLActivityRepository(db *sql.DB) ports.ActivityRepository {
 
 func (r *mysqlActivityRepository) GetByDate(ctx context.Context, userID string, date string) (*domain.DailyActivity, error) {
 	query := `
-		SELECT id, user_id, date, steps, step_goal, distance_km, calories_burned, active_minutes, streak_days, created_at, updated_at
+		SELECT id, user_id, DATE_FORMAT(date, '%Y-%m-%d'), steps, step_goal, distance_km, calories_burned, active_minutes, streak_days, created_at, updated_at
 		FROM daily_activities WHERE user_id = ? AND date = ? LIMIT 1
 	`
 	var a domain.DailyActivity

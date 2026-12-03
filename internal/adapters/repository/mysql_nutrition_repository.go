@@ -20,7 +20,7 @@ func NewMySQLNutritionRepository(db *sql.DB) ports.NutritionRepository {
 
 func (r *mysqlNutritionRepository) GetByDate(ctx context.Context, userID string, date string) (*domain.DailyNutrition, error) {
 	query := `
-		SELECT id, user_id, date, water_intake_ml, water_goal_ml, calories_consumed, calories_goal, protein_g, protein_goal_g, carbs_g, carbs_goal_g, fat_g, fat_goal_g, created_at, updated_at
+		SELECT id, user_id, DATE_FORMAT(date, '%Y-%m-%d'), water_intake_ml, water_goal_ml, calories_consumed, calories_goal, protein_g, protein_goal_g, carbs_g, carbs_goal_g, fat_g, fat_goal_g, created_at, updated_at
 		FROM daily_nutrition WHERE user_id = ? AND date = ? LIMIT 1
 	`
 	row := r.db.QueryRowContext(ctx, query, userID, date)
